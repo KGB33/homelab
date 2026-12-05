@@ -101,6 +101,7 @@ in
         extraEnv = {
           TYPE = "GTNH";
           GTNH_PACK_VERSION = "2.9.2";
+          JVM_OPTS = "-Dfml.queryResult=confirm";
         };
       })
     ];
