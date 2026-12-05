@@ -100,7 +100,7 @@ in
         ports = [ 25569 ];
         extraEnv = {
           TYPE = "GTNH";
-          GTNH_PACK_VERSION = "2.9.1";
+          GTNH_PACK_VERSION = "2.9.2";
         };
       })
     ];
