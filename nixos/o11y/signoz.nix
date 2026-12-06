@@ -10,13 +10,13 @@ in
     let
       signoz-pkg = pkgs.stdenvNoCC.mkDerivation rec {
         pname = "signoz";
-        version = "v0.143.0";
+        version = "v0.150.0";
 
         nativeBuildInputs = [ pkgs.autoPatchelfHook ];
 
         src = pkgs.fetchurl {
           url = "https://github.com/SigNoz/signoz/releases/download/${version}/signoz_linux_amd64.tar.gz";
-          hash = "sha256-L816XF2Om8sOIVdDapUzeKIREIITP9tKBD+yZi0EQLU=";
+          hash = "sha256-waLjXOhMZopZQvDmKham+W2jRk25kc/QVlmDYBaLpOw=";
         };
 
         dontUnpack = true;
