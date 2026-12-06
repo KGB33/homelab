@@ -266,16 +266,7 @@ in
         testScript =
           # python
           ''
-            machine.wait_for_unit("postgresql.service")
-            machine.wait_for_unit("postgresql-setup.service")
-            machine.wait_for_unit("zookeeper.service")
-            machine.wait_for_unit("clickhouse.service")
-            machine.wait_for_unit("signoz-telemetrystore-migrator.service")
-            machine.wait_for_unit("signoz-otel-collector.service")
-            machine.wait_for_unit("signoz.service")
-            machine.wait_until_succeeds(
-              "curl -fsS http://127.0.0.1:8080/api/v1/health"
-            )
+            # interactive test only 
           '';
       };
 

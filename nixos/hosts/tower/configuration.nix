@@ -14,15 +14,11 @@
 
       caddy
       couchdb
-      mealie
-      npwd
       sops
       roboshpee
     ]);
 
-    nixos = { lib, ... }: {
-      nixpkgs.config.allowUnfreePredicate = pkg: builtins.elem (lib.getName pkg) [ "surrealdb" ];
-
+    nixos = { ... }: {
       services.hickory-dns.settings.listen_addrs_ipv4 = [
         "127.0.0.1"
         "10.0.9.100"

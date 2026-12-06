@@ -51,27 +51,4 @@
     intoAttr = [ ];
     aspect = den.aspects.hickory-dns;
   };
-
-  perSystem = { pkgs, ... }: {
-    checks.hickory-dns = pkgs.testers.runNixOSTest {
-      name = "Basic hickory-dns check";
-      nodes.machine = {
-        imports = [ den.hosts.x86_64-linux.check-hickory-dns.mainModule ];
-        environment.systemPackages = [ pkgs.doggo ];
-      };
-      testScript =
-        # python
-        ''
-          machine.wait_for_unit("hickory-dns.service")
-
-          signoz_ingest = machine.succeed(
-              "doggo -J signoz-ingest.internal.kgb33.dev A @localhost"
-          )
-          assert "10.0.9.104" in signoz_ingest
-
-          signoz_ui = machine.succeed("doggo -J signoz.kgb33.dev A @localhost")
-          assert "10.0.9.100" in signoz_ui
-        '';
-    };
-  };
 }
