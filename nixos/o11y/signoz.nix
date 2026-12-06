@@ -10,13 +10,13 @@ in
     let
       signoz-pkg = pkgs.stdenvNoCC.mkDerivation rec {
         pname = "signoz";
-        version = "v0.137.1";
+        version = "v0.143.0";
 
         nativeBuildInputs = [ pkgs.autoPatchelfHook ];
 
         src = pkgs.fetchurl {
           url = "https://github.com/SigNoz/signoz/releases/download/${version}/signoz_linux_amd64.tar.gz";
-          hash = "sha256-rgN1NKAqEkiaT1KEpDY72w7ogg7umBpYCayNIaxKsbA=";
+          hash = "sha256-L816XF2Om8sOIVdDapUzeKIREIITP9tKBD+yZi0EQLU=";
         };
 
         dontUnpack = true;
@@ -28,13 +28,13 @@ in
 
       signoz-otel-collector = pkgs.stdenvNoCC.mkDerivation rec {
         pname = "signoz-otel-collector";
-        version = "v0.144.8";
+        version = "v0.144.11";
 
         nativeBuildInputs = [ pkgs.autoPatchelfHook ];
 
         src = pkgs.fetchurl {
           url = "https://github.com/SigNoz/signoz-otel-collector/releases/download/${version}/signoz-otel-collector_linux_amd64.tar.gz";
-          hash = "sha256-ptmlylzoV1rN3eiemylB3iXnluOoCVVX3Ly+zrOoOps=";
+          hash = "sha256-8XH01cQYBPF+PjoGjgA0nJqe/Bbkq/dkEaEKV2q13SI=";
         };
 
         dontUnpack = true;
